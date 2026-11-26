@@ -114,7 +114,7 @@ rules, and each fix that taught something adds its rule here, never one case's d
 
 ## This project (Chains of Contract)
 
-- **Helpers:** `Assets/Game/UI/Shaders/InkCommon.hlsl`: computed `InkFbm3`, `InkGradientNoise`, `InkFibre`; baked
+- **Helpers:** `Assets/Game/UI/Shaders/Includes/InkCommon.hlsl`: computed `InkFbm3`, `InkGradientNoise`, `InkFibre`; baked
   `InkBakedNoise`, `InkBakedFbm3`, `InkBakedFibre` (one sample each, period `INK_NOISE_PERIOD` 64 cells; the texture is
   built and set globally before the first scene by `InkNoiseTexture`); `InkCoverage` (derivative anti-aliasing of a
   signed distance). The element marks' and ground glyphs' distance field: `GlyphField` (128 px, RHalf, range 8 of a
