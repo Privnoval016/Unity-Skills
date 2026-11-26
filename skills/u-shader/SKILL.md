@@ -52,6 +52,11 @@ rules, and each fix that taught something adds its rule here, never one case's d
 
 ## Every platform
 
+- **A quad turned on a canvas keeps its light where the screen has it.** A light direction or shadow offset written in
+  screen terms must be turned into the quad's own frame when the quad is turned (a chain's link on a curve). Take the
+  quad's axes from the derivatives of its uv and of its canvas position together (here `InkRectAxes`): a flipped screen
+  y flips both and cancels on every graphics API, which derivatives of the uv alone do not.
+
 - **Compile every pass on every graphics API in tests** (D3D, Vulkan, GL, Metal, mobile), not only the machine's own.
   A new world shader joins the compile test's list.
 - **No undefined-channel tricks:** don't read a channel a texture format doesn't have, or rely on a value a platform
