@@ -106,7 +106,8 @@ find a row fails naming the asset and the row kind.
 - **The break proof**: break the code the test covers (ignore an input, drop a line, off-by-one a clamp), run, see it
   fail, undo. A test that passes a break is vacuous: fix it before trusting it. A proof counts only if the test passed
   before the break: one that already fails (a fixture missing what it reads) "catches" every break and proves nothing,
-  so run it unbroken first.
+  so run it unbroken first. An `Assume` the break can trip makes the test inconclusive, not failed, so the proof
+  misses: assert what the code must hold, and keep `Assume` for what only the fixture decides.
 - **Which tests get one** (targeted, not every test): a proof costs a compile and a run, and the hollow tests it finds
   share a few shapes, so prove those shapes and skip the rest:
   - a test whose expected value is worked out through the code under test or code it shares (a reference rendered
