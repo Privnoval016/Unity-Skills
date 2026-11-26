@@ -142,3 +142,7 @@ rules, and each fix that taught something adds its rule here, never one case's d
     measurable: measure what dominates before cutting.
   - The field views' pool asset held 4 against a decided 8 (the asset was saved before the code's default changed):
     a decided number lives in the asset and a test holds it.
+  - The turn order's brush slabs (2026-11-26) read as a blue haze over the sky although 95% opaque: in linear colour a
+    few percent of a bright background through dark ink is a large lift. Texture meant to sit on paper (tone, tooth)
+    thins the alpha; over the world, carry it in colour toward the paper and keep the core's alpha whole. Probe the
+    pixels against the background before tuning by eye.
