@@ -177,6 +177,12 @@ a dynamic list is standard pooling practice). Growing past the pre-warmed count 
 and logs a warning so an undersized pool is noticed, not silently tolerated. Use for queue rows, damage
 numbers, technique/item list entries — any dynamic list.
 
+**A pooled list can show one subject in more than one row** (a fighter acting now and their next turn; a waiting
+action and their own turn). Every lookup by subject says which kind of row it wants, through one lookup the list's
+code shares, never "the first row bound to it": a first match finds whichever row happens to come first, and the
+next lookup someone writes forgets the rule. Chains of Contract's turn order once let a moved turn glide the acting
+header because the header and the fighter's own row shared one key.
+
 ## Prefabs Are the Source of Truth
 
 **Every piece of the HUD is a prefab, edited like any Unity prefab** (Chains of Contract:
@@ -196,6 +202,10 @@ and values in the Inspector without code, so:
   code. Example: the minimap rests exactly where its Map rect is authored and restores it when closed.
 - **Every tunable is a serialized field with a `[Tooltip]`** (or a theme value if it's a shared
   look). No look or timing constants in code.
+- **A material shared by several widgets is a shared look.** Before changing one of its values for one widget, list
+  the material's users (the prefabs and scenes that reference it); when the others should stay as they are, give
+  the widget its own material (a copy, with its theme bindings copied too). A frame line thinned for one menu once
+  thinned another that shared the material, unnoticed until a review counted the users.
 
 ## The Scene View Shows the Real HUD
 

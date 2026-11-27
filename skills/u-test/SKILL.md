@@ -75,6 +75,9 @@ thing. A guard stricter than the code is a false alarm a designer meets with no 
 - A value the code sets that the asset already holds proves nothing (a prefab saved with the theme's colour on it):
   set it to something else first, then run the code and assert. A break proof is what shows it.
 - A test of "it fails cleanly" asserts the failure's message, not only that something threw.
+- A precondition ("so the case goes untested") must describe a state the code really passes through on that path. A
+  state entered and left within one synchronous call is never observed (an action queued while a choice is open may
+  start at once, so it is never seen waiting). When a precondition fails, read the path before calling the code wrong.
 - NUnit compares a `Transform` as the collection of its children (it is `IEnumerable`), so `Does.Contain`,
   `Is.EquivalentTo` and `Is.EqualTo` on Transforms, or on lists of them, pass for any two with alike children: compare
   names, instance ids, or `ReferenceEquals` instead. A break proof is what shows it: the assert passes with the code
