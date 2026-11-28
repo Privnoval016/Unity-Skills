@@ -75,6 +75,9 @@ thing. A guard stricter than the code is a false alarm a designer meets with no 
 - A value the code sets that the asset already holds proves nothing (a prefab saved with the theme's colour on it):
   set it to something else first, then run the code and assert. A break proof is what shows it.
 - A test of "it fails cleanly" asserts the failure's message, not only that something threw.
+- Seeking a tween sequence in one jump runs every child to the target time before its callbacks fire, so what a
+  callback reads mid-sequence (a value copied, a state checked) looks finished. A test of what a callback sees steps the
+  clock forward in small increments, as play does.
 - A precondition ("so the case goes untested") must describe a state the code really passes through on that path. A
   state entered and left within one synchronous call is never observed (an action queued while a choice is open may
   start at once, so it is never seen waiting). When a precondition fails, read the path before calling the code wrong.
