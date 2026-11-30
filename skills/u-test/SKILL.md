@@ -68,6 +68,14 @@ A test that guards shipped content (every member has falls, every action a targe
 needs, no more: a slot the code falls back from is optional, and the guard, the field's tooltip and the guide say the same
 thing. A guard stricter than the code is a false alarm a designer meets with no hint.
 
+A guard that finds a shape by a heuristic (a thin bar at a left edge, a colour too close to another) passes as well when
+its predicate is wrong as when the content is clean. Pull the predicate into a helper and give it a positive control: made
+data that must be flagged, and a near miss that must not; then the empty list of findings means something.
+
+A preview made in parts (an action's own effects, then what answers its use) carries every projected state from one
+part into the next, each gauge and each row the earlier part changed; a later part that projects afresh from the live
+state shows its own change and drops the earlier one. Test the combined preview against the real use.
+
 ## Asserting what ran
 
 - An assert inside a callback proves nothing if the callback never runs: count the calls and assert the count.
