@@ -166,6 +166,12 @@ UI timers use `Time.unscaledDeltaTime`, never `Time.deltaTime`.
 - Async sequences use UniTask (PrimeTween's `Tween`/`Sequence` support `await` natively) — no
   coroutines.
 - UI is never just enabled/disabled — it is always animated on/off via `AnimatedPanel`.
+- **A sequence's `Group` and `Chain` are timed from the last item added, and an `Insert` or `InsertCallback` becomes that
+  item.** A tween grouped after `InsertCallback(t, ...)` starts at `t` plus its own start delay. So anything meant to
+  start at a set time goes in with `Insert(atTime, tween)` and no start delay of its own (`Insert` adds the two).
+  Check a sequence's timing by stepping it (`elapsedTimeTotal`) or filming it frame by frame, never by reading it.
+- **Nothing of a screen should stand over the next one.** When a choice opens another screen, the old screen's last
+  parts leave on the short beat as it opens, instead of fading on the panel's slower exit over the new view.
 
 ## Pooling (`Assets/Game/UI/Widgets/`)
 
