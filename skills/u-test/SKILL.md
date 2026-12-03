@@ -128,6 +128,9 @@ find a row fails naming the asset and the row kind.
   assert what the fixture itself sets up (a fresh meter already holding a value made a forget test inconclusive in both
   runs, and the proof read as a miss). An `Assume` the break can trip makes the test inconclusive, not failed, so the proof
   misses: assert what the code must hold, and keep `Assume` for what only the fixture decides.
+  A run that reports no failures counts an inconclusive test as fine: a new test's first run must show it passed (read
+  the results, not only the failure count). An Assume on made data hid a test that never ran its check until the Assume
+  became an Assert.
 - **Which tests get one** (targeted, not every test): a proof costs a compile and a run, and the hollow tests it finds
   share a few shapes, so prove those shapes and skip the rest:
   - a test whose expected value is worked out through the code under test or code it shares (a reference rendered
