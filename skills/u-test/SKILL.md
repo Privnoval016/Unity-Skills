@@ -131,6 +131,8 @@ find a row fails naming the asset and the row kind.
   A run that reports no failures counts an inconclusive test as fine: a new test's first run must show it passed (read
   the results, not only the failure count). An Assume on made data hid a test that never ran its check until the Assume
   became an Assert.
+- **Break what the test claims.** A break the rule allows proves nothing: a placement test that holds a hand on a surface
+  passes when the object slides along that surface, so move it off the contact. A miss is first suspected of the break.
 - **Which tests get one** (targeted, not every test): a proof costs a compile and a run, and the hollow tests it finds
   share a few shapes, so prove those shapes and skip the rest:
   - a test whose expected value is worked out through the code under test or code it shares (a reference rendered
