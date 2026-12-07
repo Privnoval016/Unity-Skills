@@ -70,7 +70,36 @@ _flight.Stop();
 9. Follow `u-style` and `u-arch` as everywhere: no `Find`/`GetComponent` per play, shader and graph
    property ids cached as `static readonly int`, no allocation per play.
 
-## Changing an effect's look
+## Designing an effect
+
+The plumbing above makes an effect playable; these make it good. A project keeps its own design doc (style, per-character
+vocabularies, a weight ladder) and its review rubric; these are the general rules under them.
+
+- **Name the driving energy and its material first.** What pushes (a blow, a gust, a sound) and what it moves (snow,
+  water, sparks, dust) set the shape, the motion and the dissipation. An effect that can't answer both reads generic.
+- **One lead layer.** One brightest, sharpest point the eye lands on; every other layer dimmer, softer, smaller. The body
+  of an effect sits mid-value and only the contact flash spikes. Two leads fight; none reads as mush.
+- **Three phases, timed apart.** An anticipation whose shape differs from the impact's, an impact that peaks early (in
+  the first quarter of the effect), and a staged dissipation (core gone first, residue last). Ease fast in, slow out.
+  Stepped rates per layer (a hard core on ones, softer lobes and mist on twos) read anime; uniform smoothness reads CG.
+- **A weight ladder shared by the cast.** Light, medium, heavy, finisher and the biggest moment scale size, brightness,
+  duration, hitstop, shake and screen accents together, by one table, so "the same level" is something a reviewer can
+  measure across characters.
+- **Contain or let waft, on purpose.** How far noise may carry a shape from its source is character: contained reads
+  disciplined or magical, wafting reads wild or natural.
+- **Many targets: one carrier, then the targets.** A shape bigger than any one target (a wave, a sweep, a ring, a field
+  of columns) carries the hit; each target's impact plays as the carrier reaches it (staggered by distance only when the
+  carrier really travels), with one shared number beat.
+- **Many limbs or heads: a lead and alive followers.** One acts at full weight; the rest move with offsets in phase and
+  return time, lighter, so the group never pulses in unison; one shared base layer ties them.
+- **A moving body: a body-bound base and a wake.** The aura is spawned on the body (local or per-bone) and the wake
+  emitted by measured speed in world space; a ground halo fades as the body rises and re-forms on landing. Read the
+  body's real velocity: a timeline lift may not move the root.
+- **Secondary detail has a purpose and a priority.** Dust where a foot lands, residue where a power was, light where
+  something burns; dimmer than the lead, gone before the next anticipation, and removing any one never breaks the read.
+- **Never hide what matters.** A body stays readable through its effect; a mark sits in front of what it marks; the
+  contact flash is brief; large soft overlapping quads are cut back before small detail is.
+
 
 Never duplicate a prefab or a graph to change a colour, a size, a curve or a length.
 
@@ -170,6 +199,9 @@ Timeline's own **Control Track**.
   hit effect must add no spike on its first play.
 
 ## Review checklist
+
+- [ ] The effect answers its driving energy and material; one lead layer; three phases timed apart; its weight matches
+  the shared ladder; secondary detail has a purpose; nothing it plays hides a body
 
 - [ ] Gameplay code names a cue and an owner; no effect prefab or graph is referenced from it
 - [ ] No `Instantiate`/`Destroy` of effects in play; `Prewarm` covers the most at once
