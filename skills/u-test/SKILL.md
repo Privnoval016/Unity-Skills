@@ -50,6 +50,10 @@ A read value can hide a bug. These keep a read-and-relate test able to fail:
 - **Compare counts with an independent enumeration** (the assets the database lists), never `> 0` or a floor.
 - **Read a value from where the code reads it** (the widget's field, the copy, the prefab), not a copy of it.
 - **Floats compare within a tolerance**; vectors with `Vector2EqualityComparer` / `Vector3EqualityComparer`.
+- **A `Transform` is a collection to NUnit** (it enumerates its children): `Is.EqualTo`, `Has.Member`, `Contains` compare
+  Transforms structurally, so any two childless ones are "equal" and print as `<empty>`. A list-of-Transforms assert then
+  passes whatever each item is. Compare Transforms by reference (`Is.SameAs`, or `ReferenceEquals` in a predicate), item by
+  item after a count.
 
 ## Made data and clean-up
 
