@@ -195,6 +195,9 @@ Timeline's own **Control Track**.
 
 ## Verifying
 
+- An effect that never shows: first prove it plays (a probe of the live instances during a run) before changing its
+  look. A cue or moment the owner's set does not answer plays nothing, silently; a travelling effect asks its sender's
+  set, which for a flight drawn out of a foe is the foe's.
 - EditMode tests with a fake `VfxEffect` cover pooling, lifetimes, handles and missing data.
 - In play, read the service's playing and pooled counts after a fight: playing returns to zero and no
   "pool grew" warning appears.
