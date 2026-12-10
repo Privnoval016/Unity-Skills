@@ -174,6 +174,9 @@ Both are played the same way, so the choice is per effect and can change later.
 ## Building a particle effect
 
 - The prefab's root is the particle system; children are played and stopped with it.
+- **A velocity module keeps its axes in one mode.** x, y and z (and the three orbital axes) must all be constants, all two
+  constants or all curves: mixed, Unity drops the whole module silently in the look and logs "Particle Velocity curves must
+  all be in the same mode" each play (here a content test holds every family to it).
 - **An effect spread by a reach keeps its beads' size.** A ring wave widened to a distance must not grow its foam: spread the
   root across the ground only, and make the systems that ride it scale by Shape (positions spread, particle size kept),
   listed on the effect, never flagged on a layer other effects share.
