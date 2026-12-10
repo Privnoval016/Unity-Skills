@@ -174,7 +174,10 @@ Both are played the same way, so the choice is per effect and can change later.
 ## Building a particle effect
 
 - The prefab's root is the particle system; children are played and stopped with it.
-- `Play On Awake` off, `Stop Action` None and `Scaling Mode` Hierarchy are forced on every system as an
+- **An effect spread by a reach keeps its beads' size.** A ring wave widened to a distance must not grow its foam: spread the
+  root across the ground only, and make the systems that ride it scale by Shape (positions spread, particle size kept),
+  listed on the effect, never flagged on a layer other effects share.
+- `Play On Awake` off, `Stop Action` None and `Scaling Mode` Hierarchy (Shape for a layer the effect lists as keeping its size) are forced on every system as an
   instance is made, so a bought effect that destroys itself cannot break the pool.
 - It is simulated one frame at birth, so a burst shows on the frame of a blow that hitstop freezes.
 - `Max Particles` set to what the effect needs, for the same reason as a graph's capacity.
