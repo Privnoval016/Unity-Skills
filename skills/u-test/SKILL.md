@@ -72,6 +72,9 @@ A test that guards shipped content (every member has falls, every action a targe
 needs, no more: a slot the code falls back from is optional, and the guard, the field's tooltip and the guide say the same
 thing. A guard stricter than the code is a false alarm a designer meets with no hint.
 
+A guard reads the same list the real thing uses, never a near copy of it: a warm-up guard that read the project's build
+scenes while the build that records the warm-up played another scene passed on every shader that scene added.
+
 A guard that finds a shape by a heuristic (a thin bar at a left edge, a colour too close to another) passes as well when
 its predicate is wrong as when the content is clean. Pull the predicate into a helper and give it a positive control: made
 data that must be flagged, and a near miss that must not; then the empty list of findings means something.
