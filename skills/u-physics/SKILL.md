@@ -1,8 +1,8 @@
 ---
 description: >
-  Orchestrated physics design. Explicit per-frame velocity ownership, MotionContext reuse,
-  prioritized pipeline stages, Extensions Modifiers/Mediator for stat queries, request buffering
-  for abilities. Use when building character controllers or any physics-driven system.
+  Use when building a character controller, setting velocity or adding a motion stage: orchestrated physics
+  with explicit per-frame velocity ownership, MotionContext reuse, prioritized pipeline stages, Extensions
+  Modifiers/Mediator for stat queries, request buffering for abilities.
 when_to_use: >
   "physics", "character controller", "movement", "velocity", "Rigidbody", "FixedUpdate",
   "ability", "modifier", "buff", "stat", designing physics-driven or ability systems.

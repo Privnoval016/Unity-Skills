@@ -1,7 +1,7 @@
 ---
 description: >
-  Extensions library first-look. Check here before writing any new utility, timer, event system,
-  state machine, condition evaluator, rule system, or modifier stack — it likely already exists.
+  Use before writing any utility, timer, event system, state machine, condition evaluator, rule system or
+  modifier stack: check the Extensions library first, it likely already exists.
 when_to_use: >
   About to write a new helper class, timer, event bus, state machine, condition tree,
   rule engine, or modifier system. Any time "I need a utility that..." appears in the conversation.

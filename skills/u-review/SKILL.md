@@ -1,7 +1,7 @@
 ---
 description: >
-  Full code review of branch changes against all u-* skill rules, by a lead and four parallel
-  reviewers (correctness, design and smells, types and data, tests). Outputs via ReportFindings.
+  Use to review a branch's changes before they are called done: a lead and four parallel reviewers
+  (correctness, design and smells, types and data, tests) check them against every u-* rule; findings via ReportFindings.
 when_to_use: >
   "review my code", "code review", "check my changes", "audit", "lint my branch".
 allowed-tools: Read Bash Agent

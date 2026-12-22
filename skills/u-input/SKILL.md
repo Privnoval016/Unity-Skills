@@ -1,8 +1,8 @@
 ---
 description: >
-  Input abstraction layer. IInputSource interface, hardware adapter pattern, typed button enums,
-  InputBuffer with grace windows, chord detection, hold disambiguation. Universal standard for all
-  projects regardless of genre — always abstract behind an interface.
+  Use when reading input, or adding a binding, device or button: input goes through one IInputSource
+  interface (hardware adapters, typed button enums, an InputBuffer with grace windows, chords, hold disambiguation),
+  in every project regardless of genre.
 when_to_use: >
   Wiring player input, designing an input system, questions about "IInputSource", "input buffer",
   "grace window", "chord", "hold duration", "PlayerInput", "typed buttons".

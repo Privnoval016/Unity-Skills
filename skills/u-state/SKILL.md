@@ -1,8 +1,7 @@
 ---
 description: >
-  PushdownAutomata state machine pattern. Stack-based FSM with interrupt/resume, full state
-  lifecycle callbacks, SO constructor args, AI brain integration. Use when implementing any
-  game state machine for player, enemy, or game flow.
+  Use when a system has states and transitions (player, enemy, game flow): the PushdownAutomata state
+  machine, stack-based with interrupt/resume, full state lifecycle callbacks, SO constructor args, AI brain integration.
 when_to_use: >
   "state machine", "FSM", "game state", "player state", "enemy state", "PushdownAutomata",
   "interrupt", "resume previous", "StateController", implementing character controllers or AI.

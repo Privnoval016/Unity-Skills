@@ -91,6 +91,9 @@ loaded as skills themselves (`install.sh` only links `skills/*/`). See `vendor/R
 | `/u-review` | Manual only | Full code review → ReportFindings (user-invoked) |
 | `/u-plan` | Manual only | Planning assistant — thorough Q&A before any implementation |
 
+A skill auto-loads from its `description` and `when_to_use`, which the session lists and cuts short when room runs out:
+so each `description` opens with when to use it ("Use when ...", "Use before ..."), in a few words, before what it holds.
+
 ---
 
 ## Agents
