@@ -189,6 +189,16 @@ code shares, never "the first row bound to it": a first match finds whichever ro
 next lookup someone writes forgets the rule. Chains of Contract's turn order once let a moved turn glide the acting
 header because the header and the fighter's own row shared one key.
 
+**A rebound widget re-applies everything its subject colours.** A themed widget that takes a subject (a member, an
+item) in `Bind` and colours from it in its theme `Apply` must end `Bind` by running that same colour pass (one method,
+called from both), never by trusting the next theme change: a card handed to another member (the party reordered)
+otherwise keeps the last member's inks wherever only `Apply` set them. Chains of Contract's party cards kept the old
+member's Ultimate seal and glow that way (2026-12-23). Its test: a widget rebound from one subject to another looks
+exactly as one bound to that subject fresh, every graphic's colour compared, with a control that two subjects look
+different (so the test can't pass on nothing coloured), and the theme applied when the widget is shown, as play does.
+A colour a tween animates goes through the widget that owns it (a seal's own flash), never a tween on the image that
+reads its current colour as the target.
+
 ## Prefabs Are the Source of Truth
 
 **Every piece of the HUD is a prefab, edited like any Unity prefab** (Chains of Contract:
