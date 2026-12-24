@@ -87,7 +87,7 @@ Carried forward from the MCP era plus what this migration found. Each was learne
    `unity test --mode` *does* take `EditMode`/`PlayMode`. The two spellings are not interchangeable.
 7. **Safe Mode makes everything fail to connect.** Compile errors boot the Editor into Safe Mode,
    where the Pipeline package doesn't load — `unity command`, `status` and `list` all fail. Check
-   `unity pipeline list` for `safeMode: true` before concluding the Editor is down, and never fall
+   `unity pipeline editors` for `safeMode: true` before concluding the Editor is down, and never fall
    back to blind file editing.
 8. **The Editor resolves a manifest change only on window focus.** After `unity pipeline install` the
    package sits in `manifest.json` unresolved, `Library/PackageCache` has nothing, and the server

@@ -31,7 +31,7 @@ without pulling entries. Pull entries only once it says there is something to re
 the `since` cursor rather than re-reading the tail.
 
 **If the Editor drops into Safe Mode**, the Pipeline package doesn't load and every Editor-driving
-command fails to connect. `unity pipeline list` shows `safeMode: true`. Fix the compile errors in
+command fails to connect. `unity pipeline editors` shows `safeMode: true`. Fix the compile errors in
 source and have the user restart the Editor. Don't interpret a connection failure as "the Editor is
 down" without checking this.
 

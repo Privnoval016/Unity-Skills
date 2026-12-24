@@ -53,7 +53,7 @@ unity pipeline install
 
 # 3. Focus the Unity Editor window — it resolves the manifest on focus, and
 #    the Pipeline server does not start until it does.
-unity pipeline list        # expect Pipeline: true, Server Reachable: true
+unity pipeline editors     # expect Pipeline: true, Server Reachable: true
 ```
 
 `unity command` then lists what the Editor exposes (151 commands on Unity 6000.5 with package

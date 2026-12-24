@@ -24,7 +24,7 @@ Before forming any questions:
 2. Read `${CLAUDE_SKILL_DIR}/../u-extensions/SKILL.md` and
    `${CLAUDE_SKILL_DIR}/../u-arch/extensions-ref.md` — identify which Extensions utilities are
    already available so you never propose reinventing them.
-3. Check whether the Editor is reachable (`unity pipeline list --format json`). If it is, prefer
+3. Check whether the Editor is reachable (`unity pipeline editors --format json`). If it is, prefer
    reading real scene and asset state over inferring it from source — `get_scene_hierarchy`,
    `find_gameobjects`, `get_serialized_fields`. Source tells you what should be true; the Editor
    tells you what is.

@@ -37,7 +37,7 @@ if a command's shape disagrees with what is written here, the live catalog wins.
 drive the Editor live.** Carry that answer for the rest of the session; don't re-ask per command.
 Reads never need the gate.
 
-The `SessionStart` hook injects `unity status` and `unity pipeline list` output, so the Editor's
+The `SessionStart` hook injects `unity status` and `unity pipeline editors` output, so the Editor's
 state is already known before asking. If no Editor is connected, say so rather than asking a
 question whose answer can't be acted on.
 
@@ -207,7 +207,7 @@ ones.
 
 ## Workflow
 
-1. **Check readiness.** `unity pipeline list --format json`. Confirm `hasPipelinePackage` and
+1. **Check readiness.** `unity pipeline editors --format json`. Confirm `hasPipelinePackage` and
    `pipelineServer.isReachable`. If `safeMode` is true, the project has compile errors and the
    package isn't loaded — fix those first; don't fall back to blind file editing.
 2. **Not reachable but package present?** The Editor hasn't resolved the manifest. It resolves on
