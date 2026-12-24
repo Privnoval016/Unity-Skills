@@ -163,6 +163,10 @@ Tween.Alpha(group, 1f, 0.2f, Ease.OutSine);
 UI timers use `Time.unscaledDeltaTime`, never `Time.deltaTime`.
 
 - PrimeTween for ALL UI animation. No Animator controllers for UI.
+- **One writer per axis.** A rect whose ends are also placed each frame (`offsetMin`, `offsetMax`, a follow in
+  `LateUpdate`) is tweened only on the axis nothing else writes (`UIAnchoredPositionY`). Setting an offset moves
+  `anchoredPosition` too, so a tween of both axes and a stretch undo each other and the rect grows each frame, by the
+  frame rate. Test it by stepping the tween and the placement together, checking the end that should stay.
 - Async sequences use UniTask (PrimeTween's `Tween`/`Sequence` support `await` natively) — no
   coroutines.
 - UI is never just enabled/disabled — it is always animated on/off via `AnimatedPanel`.
