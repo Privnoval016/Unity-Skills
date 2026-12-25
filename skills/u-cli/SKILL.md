@@ -104,6 +104,12 @@ Playground, both returned the 3D scene with no HUD at all. `capture_game_view --
 include overlay canvases and requires Play Mode. World Space canvases capture fine in Edit mode.
 Check the canvas's `RenderMode` before deciding which path a task needs.
 
+**A flow's C# steps are statements.** `probe:`, `expect:` and `wait:` run as a method body, so each needs
+`return ...;` (`probe:return 1;`, `expect:30:return director.IsFighting;`): a bare expression fails to compile and
+reads as "not met". A flow prints at most one line per answer and cuts long ones; a verb whose answer runs long should
+write it to a file under `Temp/` (an `--out` argument) and the flow reads the file. Main-thread timeouts while a scene
+reloads (a restart) are the pipeline waiting, not the game.
+
 **Where captures go.** Use `screenshot --output <path>` when you want a file: its path is
 project-root-relative or absolute and defaults to `Temp/pipeline-screenshots/`, which is gitignored
 and outside `Assets/`. **`capture_*`'s `save_path` is Assets-relative**, so it writes into the project,
