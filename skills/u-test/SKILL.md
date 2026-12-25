@@ -118,6 +118,12 @@ state shows its own change and drops the earlier one. Test the combined preview 
 - A test that passes here and fails only in CI is first suspected of the difference between them (no window, another
   graphics API, a fresh Library), and rerun there before it is believed fixed.
 
+- `UniTask.AsTask()` turns a cancellation into a faulted task, never a canceled one: a test of "it was cut" awaits and
+  catches `OperationCanceledException`, never reads `IsCanceled` (four tests read it and could never pass).
+- In Edit Mode, `DestroyImmediate` does not run a plain MonoBehaviour's `OnDestroy`, so tweens and subscriptions it would
+  stop keep running past the test and throw on destroyed objects: stop them in teardown (`Tween.StopAll()`) before
+  destroying what the test made.
+
 ## Failure messages
 
 Name the asset, the row or field, and the rule in words, with the values read:

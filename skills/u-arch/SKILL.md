@@ -297,6 +297,20 @@ thin facades and adapters, a local exhaustive switch over a closed category.
   assembly, breaks assets silently unless it carries `[FormerlySerializedAs]` / `[MovedFrom]` or a
   migration script, checked by a snapshot diff.
 
+## Editor tooling with Odin installed
+
+- An IMGUI `CustomPropertyDrawer`, open generic types included (`typeof(Option<,,>)`), is used by Odin too, so one drawer
+  serves projects with and without Odin. A `CustomEditor` for an open generic type is not: Odin's editor wins; a
+  `CustomEditor` for a concrete type does win. Put what must always show (warnings) in the property drawer.
+- Odin draws a `[SerializeReference]` field with its own polymorphic field and keeps its own fold state: a concrete
+  `CustomEditor` for the owning asset is the way to draw such fields through your drawers.
+- `[SubclassPicker]`-style attribute drawers compiled `#if !ODIN_INSPECTOR` never reach fields drawn inside your own
+  drawer: draw type menus yourself through an unguarded helper.
+- Inside a drawer, `EditorGUI.PropertyField(property, includeChildren: true)` skips the children's own drawers: draw each
+  child.
+- Prove editor UI by capturing the window's own pixels (here `.claude/scripts/windowcapture.sh`), then a style critic, at
+  a wide and a narrow width.
+
 ## Design Patterns
 
 For full Unity-specific examples see [patterns-ref.md](patterns-ref.md).
