@@ -224,6 +224,16 @@ Namespaces section for the full rule and reasoning.
   bow release, a landing burst) are implementations of one interface on the data, so a third needs no
   edit to the code that uses them.
 
+### Debug tools hook in through optional services that release builds never register
+
+A dev tool that must reach into shipped code (record a fight, force a choice, replay input) does so through a narrow
+interface the shipped code asks for with `TryGet` and skips when absent; the implementation lives in the dev-tools
+assembly, compiled out of release builds. Check the shipped side too: work done for the tool before the service is
+asked (a snapshot taken at a fight's start for a later restart) must also be gated, or a release build pays for a
+feature it cannot use. A recorder flushes what it records when the thing is used, not when it is chosen, so a choice
+backed out of leaves nothing; and a replay matches what it plays back by place and name together, so another build
+stops it with a reason instead of playing the wrong thing.
+
 ## Performance (global — applies everywhere, always)
 
 - **NEVER** `Find` / `FindObjectOfType` / `FindFirstObjectByType` / `FindGameObjectWithTag` at runtime.
