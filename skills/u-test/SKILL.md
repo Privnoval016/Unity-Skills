@@ -165,6 +165,7 @@ covers, would this fail?" The answers must be no and yes.
 - **The kits and helpers** are indexed in the `coc-reuse` skill's Tests table (`Made`, `TestReflection`,
   `ActionRows`, `ShippedAssets`, `PrefabChecks`, `PartyKit`, `TreeTeaching`, `SavedGameFixtures`, ...). Check it before
   writing a helper. `TestReflection` is fine in tests; the type-check guard skips test code.
+- **A warning or error a test provokes on purpose** is expected with `Extensions.Testing`'s `ExpectedLogs` scope, never `LogAssert.Expect`: the scope swallows only the expected message (so the Console stays clean, his N430), passes everything else on, and fails the test if the message never came.
 - **Running**: `.claude/scripts/utest.sh <name> [assembly]`. A filter is a name, never a pattern
   (`utest.sh Game.Party.Tests assembly` for one assembly). Run the assemblies a change touches; CI runs every test on
   every commit (`.claude/scripts/ci/ci-status.sh -v`).
