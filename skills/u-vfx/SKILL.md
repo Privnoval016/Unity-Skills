@@ -33,7 +33,7 @@ and what already plays cues. Check the project's hard rules on art sources befor
 | `VfxSet` (SO) | An owner's rows of cue → effect, with an optional tint |
 | `VfxParameter` (SO), `VfxValue`, `VfxOverride` | A nameable thing to change, a number / colour / curve / gradient for it, and the pair. Effects list the parameters they answer and what each drives; unanswered ones are ignored |
 | `VfxVariant` (SO) | Another effect with parameters changed and its own lifetime; never a copy of the prefab or graph |
-| `VfxContext` (struct) | Position, rotation, strength 0–1, scale, colour, follow target, a second point to stretch to (`SpanTo`). Build with `VfxContext.At(...)` or `VfxContext.On(...)` |
+| `VfxContext` (struct) | Position, rotation, strength 0–1, scale, colour, follow target, a second point to stretch to (`SpanTo`, a world point by an anchor through `ReachTo(anchor, point)`). Build with `VfxContext.At(...)` or `VfxContext.On(...)` |
 | `IVfxService` | `Play(effect, context)`, `Play(set, cue, context)`, `Prewarm(set)`; returns a `VfxHandle` |
 | Following | An effect with a follow target is stopped when that target is destroyed (a held one) or switched off (`activeInHierarchy` false, a folded head), so the aura does not hang where it was left; hiding only a renderer does not stop it |
 | `VfxHandle` (struct) | `Stop`, `MoveTo`, `Follow`, `SetStrength`, `SetColour`, `IsPlaying`. A default or stale handle is safe |
