@@ -140,7 +140,7 @@ Discover with `unity command --tag coc --format json`. Never assume this table i
 | Verb | Reach for it when | Skill that expects it |
 |---|---|---|
 | `coc_missing_refs` | Anything is "not showing up", wired wrong, or a NullReference appears. Scans open scenes for null object-reference fields. `--filter <TypeName>` narrows it | `u-review`, `u-plan` |
-| `coc_asset_audit` | Before trusting any ScriptableObject-driven feature. `--type ActionDefinitionSO` etc., or omit for everything under Game/Players/Battle | `u-review` |
+| `coc_asset_audit` | Before trusting any ScriptableObject-driven feature, and after making assets from a script (it names any the asset catalog lacks). `--type ActionDefinitionSO` etc., or omit for everything under Game/Players/Battle | `u-review` |
 | `coc_validate_actors` | Combat or party work — checks identity fields and gauge maxima on every `CombatActorDefinition` | `u-review` |
 | `coc_hud_report` | Any UI task. Canvas render modes (tells you whether Play Mode is needed to capture), scaler config, navigation coverage | `u-ui/design-ref.md` |
 | `coc_battle_debug` | Play Mode: starting a fight without playing. `--start neutral\|first\|caught` starts one the way F5–F7 do; `--start join` sends the nearest outside hostile into the fight under way; `--start copy` brings a copy of the fight's first foe in beside it at once (never saved; for films of three or five foes) | `u-plan` |
