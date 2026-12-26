@@ -32,6 +32,9 @@ rules, and each fix that taught something adds its rule here, never one case's d
   in, dried, hidden), outside the area the shape can reach (derive the bound from the shape's own properties,
   conservatively), past a wall or gap (a present flag), or outside a texture's square. Put the test before the first
   noise call, not after.
+- **Take derivatives before the branch.** `fwidth`, `ddx` and a plain texture sample inside an `if` that differs from pixel
+  to pixel are undefined (Metal and D3D disagree, and edges speckle): read them first, then branch, or sample with an
+  explicit level.
 - **Skip what a value makes pointless.** A width of zero, a strength of zero: skip that layer's maths with a uniform
   branch.
 - **Never shade under something opaque.** Cut, switch off or order a costly layer so it is rejected; a fully covering
