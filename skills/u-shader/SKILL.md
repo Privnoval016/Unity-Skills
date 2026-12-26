@@ -108,7 +108,11 @@ rules, and each fix that taught something adds its rule here, never one case's d
   spikes, at the play size **and** at the largest resolution shipped (per-pixel cost scales with it). Here:
   `perfhold.sh` (its `fields` mode for ground marks), `perfrun.sh`, `firstfight.sh` for a build's first fight,
   `fieldscost.sh` for the fields' GPU time in a build (two builds to compare a change).
-- **A frame capped by vsync or a frame-rate limit hides GPU cost:** every stretch reads the cap. Read the GPU's own time.
+- **A frame capped by vsync or a frame-rate limit hides GPU cost:** every stretch reads the cap. Lift both, and read how
+  much longer the frame gets.
+- **The GPU's reported time is not the cost of a frame** where the GPU works on two frames at once (Apple's do): it spans
+  one from start to end, is longer than the frame itself, and can say a layer saves time that it costs. Judge the
+  uncapped frame, once shown to be the GPU's: the CPU's threads well under it, and much shorter at a lower resolution.
 - **Control for drift.** A laptop's GPU clocks down as it heats, and a run's later stretches can read twice its first.
   Measure the baseline again at the end (and interleave cases) before believing a difference; compare within a phase.
 - **GPU time can't be read in the Editor.** Unity's frame timing there reports a GPU time for only a few frames in a
