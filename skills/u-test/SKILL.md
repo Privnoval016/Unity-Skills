@@ -83,6 +83,10 @@ A preview made in parts (an action's own effects, then what answers its use) car
 part into the next, each gauge and each row the earlier part changed; a later part that projects afresh from the live
 state shows its own change and drops the earlier one. Test the combined preview against the real use.
 
+Two shipped values that must fit each other (a distance asked for and a clearance demanded, a cost and the pool that
+pays it) need one test on the shipped pair, by relation: made data picks numbers that happen to fit, so every unit test
+passes while the shipped pair can never work.
+
 ## Asserting what ran
 
 - An assert inside a callback proves nothing if the callback never runs: count the calls and assert the count.
