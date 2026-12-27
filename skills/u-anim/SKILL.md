@@ -88,6 +88,15 @@ Concrete implementations, all `[Serializable]`, all embedded directly via `[Seri
 Add a new animation shape by implementing `IAnimationSource` and overriding whichever of those members
 it has an answer for; never by adding a field to an existing source type or a type check to the driver.
 
+## Clip Events: Only From the Clip Playing
+
+Unity goes on firing a clip's `AnimationEvent`s while it fades out, and may fire one that sits exactly on a frame again on
+the next. A receiver that names no clip then credits them to whatever plays now: a hit window or a cancel window opens in
+an attack that never asked for it, at some frame rates and not others. So a receiver takes the whole `AnimationEvent`, not
+its string, and drops one whose `animatorClipInfo.clip` is not the clip playing (or, for the same clip played again, one it
+has not reached yet). When a string of attacks behaves differently filmed and played, log each event with its frame at both
+frame rates before touching the attack's data.
+
 ## Blend Parameters: Direct Method Calls, Not Named Animancer Parameters
 
 Blending is driven by the caller handing the active source this frame's parameters, **not** by
