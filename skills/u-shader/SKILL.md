@@ -57,6 +57,12 @@ rules, and each fix that taught something adds its rule here, never one case's d
   (here: a debug key that lays every field look). The Editor compiles as it draws, so a first-use spike seen only in the
   Editor is not proof of a build's.
 
+- **A shader variant collection warms one target only.** A shader that writes two (`SV_Target1`) fails to compile there on
+  Metal, logs an error at every launch and warms nothing: warm it through a recorded graphics state trace instead.
+- **A trace warms a shader on every mesh it was drawn on.** An attribute the vertex shader declares and a mesh lacks is an
+  error at warm-up even where the value goes unused: carry a mesh's extra value in a set every user has (a third value
+  in uv0), not in a set of its own.
+
 ## Every platform
 
 - **A quad turned on a canvas keeps its light where the screen has it.** A light direction or shadow offset written in
