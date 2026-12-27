@@ -32,6 +32,10 @@ rules, and each fix that taught something adds its rule here, never one case's d
   in, dried, hidden), outside the area the shape can reach (derive the bound from the shape's own properties,
   conservatively), past a wall or gap (a present flag), or outside a texture's square. Put the test before the first
   noise call, not after.
+- **Work out only the parts a pixel is near.** A shape with several edges, each with its own noise, needs the noise of
+  the edges within reach, not of all of them: branch per edge, with the reach taken from the edge's own widest bite. The
+  image is the same to the bit, so reference renders prove it. (Four torn sides worked out beside any one of them cost a
+  HUD canvas a fifth of its time.)
 - **Take derivatives before the branch.** `fwidth`, `ddx` and a plain texture sample inside an `if` that differs from pixel
   to pixel are undefined (Metal and D3D disagree, and edges speckle): read them first, then branch, or sample with an
   explicit level.
