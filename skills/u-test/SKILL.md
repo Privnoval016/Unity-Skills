@@ -47,6 +47,9 @@ A read value can hide a bug. These keep a read-and-relate test able to fail:
 - **Fix the edge cases in the fixture, never leave them to luck**: apply caps (`min(max, start + delta * n)`); give a
   spending fixture a deep pool, full; start a heal low enough that a larger share can't clamp, plus one explicit clamp
   case; handle a count of 1; test both branches of a cap with two fixtures.
+- **A fixture that offers a choice asserts which option was taken.** When the test compares two things that both make the
+  choice (a forecast and the play it forecasts), an option the code can never reach, or a chooser that always takes the
+  first, agrees with itself. Assert the option meant to win was the one used, against a number from outside the comparison.
 - **Compare counts with an independent enumeration** (the assets the database lists), never `> 0` or a floor.
 - **Read a value from where the code reads it** (the widget's field, the copy, the prefab), not a copy of it.
 - **Floats compare within a tolerance**; vectors with `Vector2EqualityComparer` / `Vector3EqualityComparer`.
