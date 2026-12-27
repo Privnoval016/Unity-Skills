@@ -53,10 +53,11 @@ A read value can hide a bug. These keep a read-and-relate test able to fail:
 - **Compare counts with an independent enumeration** (the assets the database lists), never `> 0` or a floor.
 - **Read a value from where the code reads it** (the widget's field, the copy, the prefab), not a copy of it.
 - **Floats compare within a tolerance**; vectors with `Vector2EqualityComparer` / `Vector3EqualityComparer`.
-- **A `Transform` is a collection to NUnit** (it enumerates its children): `Is.EqualTo`, `Has.Member`, `Contains` compare
-  Transforms structurally, so any two childless ones are "equal" and print as `<empty>`. A list-of-Transforms assert then
-  passes whatever each item is. Compare Transforms by reference (`Is.SameAs`, or `ReferenceEquals` in a predicate), item by
-  item after a count.
+- **A `Transform` is a collection to NUnit** (it enumerates its children): `Is.EqualTo`, `Is.EquivalentTo`, `Has.Member`
+  and `Does.Contain` compare Transforms, or lists of them, by their children, so any two childless ones are "equal" and
+  print as `<empty>`: the assert passes whatever each item is, even with the code removed. Compare by reference: one
+  Transform `Is.SameAs(x)`, one among several `Has.Some.SameAs(x)`, a list in order through a reference constraint (this
+  project: `TheSame.InOrder(a, b)`). A tuple holding Transforms is safe: it compares its items with `Equals`.
 
 ## Made data and clean-up
 
@@ -103,10 +104,6 @@ passes while the shipped pair can never work.
 - A precondition ("so the case goes untested") must describe a state the code really passes through on that path. A
   state entered and left within one synchronous call is never observed (an action queued while a choice is open may
   start at once, so it is never seen waiting). When a precondition fails, read the path before calling the code wrong.
-- NUnit compares a `Transform` as the collection of its children (it is `IEnumerable`), so `Does.Contain`,
-  `Is.EquivalentTo` and `Is.EqualTo` on Transforms, or on lists of them, pass for any two with alike children: compare
-  names, instance ids, or `ReferenceEquals` instead. A break proof is what shows it: the assert passes with the code
-  removed.
 
 ## Render tests
 
