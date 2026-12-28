@@ -92,6 +92,8 @@ rules, and each fix that taught something adds its rule here, never one case's d
   included: probe the source that writes it, not the renderer after it.
 - **A shared clock** (the presenter's unscaled seconds as a property) when the shader must agree with other drawn
   parts or ignore the game's time scale; `_Time` follows scaled time.
+- **An endless loop reads its time through one function**, never `_Time` where it is used, so a player who asked for less
+  motion has every loop held still by one global.
 - **Colours the theme owns** come through the theme's bindings or a role resolved in code, never baked into a
   material by script.
 
@@ -141,7 +143,7 @@ rules, and each fix that taught something adds its rule here, never one case's d
 - **Helpers:** `Assets/Game/UI/Shaders/Includes/InkCommon.hlsl`: computed `InkFbm3`, `InkGradientNoise`, `InkFibre`; baked
   `InkBakedNoise`, `InkBakedFbm3`, `InkBakedFibre` (one sample each, period `INK_NOISE_PERIOD` 64 cells; the texture is
   built and set globally before the first scene by `InkNoiseTexture`); `InkCoverage` (derivative anti-aliasing of a
-  signed distance). The element marks' and ground glyphs' distance field: `GlyphField` (128 px, RHalf, range 8 of a
+  signed distance); `InkClock` (a loop's time) and `InkMoving` (0 while Reduce Motion holds loops still). The element marks' and ground glyphs' distance field: `GlyphField` (128 px, RHalf, range 8 of a
   100-unit box), made off the main thread by `ElementGlyphPrewarm` and `GlyphFieldCache`.
 - **Where things live:** world shaders `Assets/Game/Shaders/`, UI shaders and the shared include `Assets/Game/UI/Shaders/`
   (its README lists every shader with its users); effects `Assets/Game/Vfx/Shaders/` (warmed by a variant collection);
