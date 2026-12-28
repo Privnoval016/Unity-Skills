@@ -86,6 +86,8 @@ rules, and each fix that taught something adds its rule here, never one case's d
   keeps the material batched; a block costs its own draw, so set it only on what differs.
 - **Write a block when its values change, not every frame, where you can;** a value that does change each frame
   (a clock, a paint-in share) is fine.
+- **A global array keeps the length it is first set at** until the Editor (or the game) restarts; a longer one is cut to
+  it. Raise its size in the code and the shader together, then restart before testing.
 - **A block written every frame wins over anything else written to that renderer**, a debug probe or a test's value
   included: probe the source that writes it, not the renderer after it.
 - **A shared clock** (the presenter's unscaled seconds as a property) when the shader must agree with other drawn
