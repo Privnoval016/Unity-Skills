@@ -76,6 +76,12 @@ A test that guards shipped content (every member has falls, every action a targe
 needs, no more: a slot the code falls back from is optional, and the guard, the field's tooltip and the guide say the same
 thing. A guard stricter than the code is a false alarm a designer meets with no hint.
 
+Where the Inspector already warns of a rule, the guard runs that same validator over every shipped asset and expects no
+finding, instead of writing the rule a second time: the designer and the test then can't disagree. Two things to check when
+a rule moves there: each half of the old assertion still has something that fails (a warning raised only when some row
+attacks says nothing of an asset whose rows never do), and a finding that means "this could not be checked" is let through
+only for the assets it is true of, never for all.
+
 A guard reads the same list the real thing uses, never a near copy of it: a warm-up guard that read the project's build
 scenes while the build that records the warm-up played another scene passed on every shader that scene added.
 
