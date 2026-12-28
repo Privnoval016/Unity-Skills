@@ -177,6 +177,19 @@ UI timers use `Time.unscaledDeltaTime`, never `Time.deltaTime`.
 - **Nothing of a screen should stand over the next one.** When a choice opens another screen, the old screen's last
   parts leave on the short beat as it opens, instead of fading on the panel's slower exit over the new view.
 
+## Reduce Motion keeps the clock and drops the movement
+
+Never answer the setting with zero durations or completed tweens: callbacks then run earlier than what waits on them, and
+anything that lives as long as its motion (a damage number, a banner) disappears.
+
+- Keep each motion's seconds, delay and callbacks, and ease the movement so it sits at one end: arriving things stand at
+  their place from the first frame, leaving things hold theirs until the end.
+- An offset becomes 0; a size that goes out and comes back becomes 1; a size a thing rests at (held, targeted) is still
+  reached, at once. Skip a shake or punch call: a zero strength is an error in the tween library.
+- Fades, colours, fills and reading pauses stay.
+- One owner answers it (the theme), asked per motion by its kind; a source scan counts, per file, each motion that says no
+  kind, against a list with a reason for each.
+
 ## Pooling (`Assets/Game/UI/Widgets/`)
 
 **`UIWidgetPool<TView>`** pre-warms `TView` instances at construction — the one place runtime
