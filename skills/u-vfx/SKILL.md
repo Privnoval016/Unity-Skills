@@ -96,6 +96,11 @@ vocabularies, a weight ladder) and its review rubric; these are the general rule
 - **A moving body: a body-bound base and a wake.** The aura is spawned on the body (local or per-bone) and the wake
   emitted by measured speed in world space; a ground halo fades as the body rises and re-forms on landing. Read the
   body's real velocity: a timeline lift may not move the root.
+- **What lies on a body follows its skin.** Lightning, wind or fire wound round a long or bending body is a strand laid
+  along that body's own line at its own thickness, read again each frame, never a flat ring or a straight tube placed over
+  it: those clip through at the first bend. Look at it from the side and at the body's widest and thinnest parts.
+- **The look has one home.** A shape made by code (a bolt, a ribbon, a strand) takes its colours, texture and profile from
+  the effect's material, so an edit to the look reaches it; code decides only where it runs.
 - **Secondary detail has a purpose and a priority.** Dust where a foot lands, residue where a power was, light where
   something burns; dimmer than the lead, gone before the next anticipation, and removing any one never breaks the read.
 - **Never hide what matters.** A body stays readable through its effect; a mark sits in front of what it marks; the
