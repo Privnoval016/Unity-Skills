@@ -192,6 +192,32 @@ Both are played the same way, so the choice is per effect and can change later.
   lives as long as the effect is held) needs a tiny share for a short wake, and must end when the effect stops: a
   stopped system only stops emitting, so a long-lived head keeps showing, and holds its pooled instance, until it dies.
 
+### Drawn effects: what goes wrong
+
+Each of these passed a glance and failed a frame-by-frame reading.
+
+- **The first drawing is the one seen longest.** An effect is born one frame in and a hitstop then holds that frame, so a
+  burst's first drawing must already be its full shape, not a dot about to open.
+- **One burst is one particle.** A look or a variant that thins an effect's count can thin a single burst to nothing.
+- **Sizes multiply down the chain, offsets don't.** A variant's size scales the prefab's, and a play's scales both: divide
+  the size you want on screen by theirs. Metres typed as an offset stay as typed at any size.
+- **An effect at a body's feet is not one at its middle.** Know which height the moment plays at before lifting a part.
+- **Mesh particles are sized in the mesh's own metres.** Measure the mesh first.
+- **What rides a body simulates in its space.** A flown shape or a stroke held round a hand left in world space stays
+  behind, and only its trail belongs to the world.
+- **A trail is the way flown.** A stretched quad behind a shot shows behind the shooter as it leaves; a particle trail can't
+  be longer than the flight. Its texture starts at the head, so a sheet drawn the other way is mirrored.
+- **A trail needs an end.** Cut square, it reads as a pane; it closes to a point the moment it is let go.
+- **Long gap, one smooth ribbon; short gap, a few small comets.** Several thin strands read as hair, and one wide ribbon
+  over a metre reads as a shell.
+- **A drawing with a front turns with its flight.** Filmed the other way round, a curling wave rolls backward.
+- **A ring is never flown.** Something that crosses the ground is a wave with a front; a ring is what a landing leaves.
+- **What stands on the ground meets it softly**, by a depth fade or a foot drawn for it, never a flat cut.
+- **Matter doesn't burn.** Earth and stone through a fire's bright core read as embers: each material has a core of its own.
+- **Strokes in bundles, not a cut-out.** A burst is shaded, tapering strokes of uneven length; one solid spiked shape reads
+  as clip art, and two or three loose strokes read as a mistake.
+- **A held effect must be told to end.** Stopping it only stops new particles: long-lived ones play on unless ended.
+
 ## In a Timeline
 
 VFX Graph ships a **Visual Effect Control Track**: a graph on a timeline scrubs, rewinds and previews in
