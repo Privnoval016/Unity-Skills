@@ -103,6 +103,17 @@ vocabularies, a weight ladder) and its review rubric; these are the general rule
   the effect's material, so an edit to the look reaches it; code decides only where it runs.
 - **Secondary detail has a purpose and a priority.** Dust where a foot lands, residue where a power was, light where
   something burns; dimmer than the lead, gone before the next anticipation, and removing any one never breaks the read.
+- **Placed by its tail, sized by its shot.** A stroke that trails something is set back by its own length, or it runs
+  ahead of what it follows. What must read from far off is larger and fewer; thin strokes and small motes turn to wire
+  and specks. If it can't read at the shot's distance, bring the shot nearer before enlarging the effect.
+- **Even repeats read as a pattern, not a material.** Equal spacing, equal width or a big step in tone between
+  neighbours turns foam into stripes and rock into tiles. Vary spacing and size, and keep neighbours close in tone.
+- **What is modelled gets lit as one body.** Cloud, water and rock built from separate cards or balls read as separate
+  things. One surface with a lit side, a dark side and details that follow its shape reads as mass.
+- **A held effect leaves on purpose.** Stopping one jumps its age to where its ending starts, so anything that turns or
+  flows must run on the clock, never on that age, or it snaps as it is let go.
+- **Judge speed in motion, in its sequence.** A flipbook that melts frame into frame goes soft, not steppy, when it has
+  too few drawings; stills and rate tables miss both that and an effect that arrives after its hit.
 - **Never hide what matters.** A body stays readable through its effect; a mark sits in front of what it marks; the
   contact flash is brief; large soft overlapping quads are cut back before small detail is.
 
