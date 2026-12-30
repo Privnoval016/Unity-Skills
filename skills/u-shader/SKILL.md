@@ -72,6 +72,9 @@ rules, and each fix that taught something adds its rule here, never one case's d
 
 - **Compile every pass on every graphics API in tests** (D3D, Vulkan, GL, Metal, mobile), not only the machine's own.
   A new world shader joins the compile test's list.
+- **Never name a variable after an HLSL word:** `line`, `point`, `triangle`, `lineadj`, `triangleadj`, `sample`, `linear`,
+  `centroid`, `precise`, `pass`, `texture`. An offline preview in another language draws it happily; Unity compiles nothing,
+  and the effect is simply not there. Compile every pass before spending time on films or captures, and stop there if one fails.
 - **No undefined-channel tricks:** don't read a channel a texture format doesn't have, or rely on a value a platform
   leaves undefined (an uninitialised varying, a default texture's alpha).
 - **Default textures mean something.** `"black"` reads 0, which may be the edge of a distance field: hide the layer
