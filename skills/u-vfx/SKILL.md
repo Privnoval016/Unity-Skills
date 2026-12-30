@@ -196,6 +196,10 @@ Both are played the same way, so the choice is per effect and can change later.
 - **An effect spread by a reach keeps its beads' size.** A ring wave widened to a distance must not grow its foam: spread the
   root across the ground only, and make the systems that ride it scale by Shape (positions spread, particle size kept),
   listed on the effect, never flagged on a layer other effects share.
+- **An effect scaled to a reach in metres is authored one metre wide.** The play's scale is the reach itself, so one drawn at
+  its finished size runs out that many times over, passes its targets before their hits and fills the picture. Before
+  drawing or replacing an effect, find what scales it; a mesh wave's shader keeps its height in metres of its own, since it
+  cannot tell a spread across the ground from a change of size. Check the front reaches each target on the frame it is struck.
 - `Play On Awake` off, `Stop Action` None and `Scaling Mode` Hierarchy (Shape for a layer the effect lists as keeping its size) are forced on every system as an
   instance is made, so a bought effect that destroys itself cannot break the pool.
 - It is simulated one frame at birth, so a burst shows on the frame of a blow that hitstop freezes.
