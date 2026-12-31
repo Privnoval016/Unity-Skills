@@ -209,6 +209,10 @@ Both are played the same way, so the choice is per effect and can change later.
 - Colour is taken through the main module's start colour only when the asset says the effect takes one.
 - A system sized per axis (**3D Start Size**, a streak 0.6 x 0.05 m) reads `startSizeMultiplier` as its X alone: a
   change of size must scale Y and Z too, or a smaller variant only shortens its streaks and keeps them as wide.
+- **Never set a particle renderer's bounds** (`bounds`, `localBounds`) on a moving effect. In Play Mode the part is then
+  drawn where the bounds were first set while its transform moves on (measured; not so in Edit Mode, nor with
+  `Simulate`, so an EditMode render test passes). For a shape the shader bends past its bounds, draw a mesh of your own
+  with `Graphics.RenderMesh` and its `worldBounds`, or accept being dropped by the straight shape.
 - A trail's **Lifetime** is a share of its particle's lifetime, never seconds. A held effect's head (one particle that
   lives as long as the effect is held) needs a tiny share for a short wake, and must end when the effect stops: a
   stopped system only stops emitting, so a long-lived head keeps showing, and holds its pooled instance, until it dies.
