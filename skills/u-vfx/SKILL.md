@@ -122,6 +122,7 @@ Never duplicate a prefab or a graph to change a colour, a size, a curve or a len
 
 - One use only: overrides (parameter → value rows) and a duration on the place that plays it.
 - A named, reusable look: a `VfxVariant` asset.
+- One sequence alone drawing an effect another way: a row in its plan's **Redraws** (`VfxRedraws`), never a new cue, a copy of the set or a special case in code.
 - While it plays: `handle.Set(parameter, value)`.
 
 A number multiplies the authored size, speed, count or lifetime; colours, curves and gradients replace.
