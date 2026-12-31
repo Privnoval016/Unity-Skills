@@ -77,6 +77,9 @@ rules, and each fix that taught something adds its rule here, never one case's d
   and the effect is simply not there. Compile every pass before spending time on films or captures, and stop there if one fails.
 - **No undefined-channel tricks:** don't read a channel a texture format doesn't have, or rely on a value a platform
   leaves undefined (an uninitialised varying, a default texture's alpha).
+- **Screen derivatives come before any early return.** `ddx`, `ddy` and `fwidth` (and a plain texture sample, which uses them)
+  read the neighbouring pixels; after a `return` or `discard` only some neighbours took, they are undefined, and an edge
+  sparkles on one API and not another. Take the derivatives first, pass them on, then exit.
 - **Default textures mean something.** `"black"` reads 0, which may be the edge of a distance field: hide the layer
   until its real texture is set rather than drawing the default.
 - **Renderer features resolve shader ids, tags and property blocks on the main thread** (in setup, not in an
