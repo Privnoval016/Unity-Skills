@@ -161,6 +161,8 @@ find a row fails naming the asset and the row kind.
   - a test whose expected value is worked out through the code under test or code it shares (a reference rendered
     or computed by the same path, a "nothing changed" against a baseline made the same way);
   - a test that can't tell its inputs apart (two flags set together, symmetric values, one case standing for many);
+  - a fixture left at its defaults whose own limits turn a wrong value into the right one (a range of 1 to 1 clamps every distance to 1);
+  - a rule about several things checked on one of them, when another is the one that forces it;
   - comparisons of renders, frames or pixels, and checks of source text;
   - anything read indirectly: globals, events, callbacks, reflection, a pooled or reused object's state;
   - one proof per new test file or suite, so its wiring (the fixture, the filter) is shown to run.
