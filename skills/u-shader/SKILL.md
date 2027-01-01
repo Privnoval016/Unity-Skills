@@ -51,6 +51,9 @@ rules, and each fix that taught something adds its rule here, never one case's d
 - **Options are properties and uniform branches, never new keywords.** Every keyword doubles the variants to compile,
   ship and warm. A mode chosen per material or per instance is a float the shader branches on (`_DiscRadius > 0`
   reads a disc, `0` a quad).
+- **One shader, one set of vertex inputs.** A mode that needs a stream the other users don't send (a particle's centre, a
+  second uv) is a shader of its own, however much maths it shares through an include: every state recorded or drawn without
+  that stream logs a missing vertex input in a build, and the other users pay for reads they never make.
 - **Every new shader, pass or keyword in use is warmed.** A variant compiles the first time it draws: in a build that
   is a hitch mid-fight. Record it into the warm-up (here: `.claude/scripts/tracebuild.sh`, the play merged into the
   trace; `WarmUpCoverageTests` fail until it is). If nothing in normal play draws it yet, give play a way to show it
