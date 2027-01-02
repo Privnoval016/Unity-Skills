@@ -45,6 +45,8 @@ rules, and each fix that taught something adds its rule here, never one case's d
   screen tells the world camera to stop drawing.
 - **Fewer passes, fewer layers.** Each transparent layer over an area is that area shaded again. Fold layers into one
   shader when they always draw together.
+- **Detail is limited to what the buffer can show:** in a reduced-resolution pass, fade out noise finer than a few of its
+  pixels, or it crawls and costs for nothing.
 
 ## Variants and warm-up
 

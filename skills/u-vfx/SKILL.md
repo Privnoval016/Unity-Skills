@@ -70,6 +70,8 @@ _flight.Stop();
    or the row is missing. Tests run without a service.
 9. Follow `u-style` and `u-arch` as everywhere: no `Find`/`GetComponent` per play, shader and graph
    property ids cached as `static readonly int`, no allocation per play.
+10. **A sound or effect tied to a moment in a clip fires when playback crosses the marker,** not when a frame lands on it,
+   so a dropped frame or a fast play speed cannot skip it.
 
 ## Designing an effect
 

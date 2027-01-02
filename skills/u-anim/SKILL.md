@@ -190,6 +190,17 @@ the plan `Animations/clip-plan.json` imported with `coc_clip_import`, sheets fro
 <character> <folder>`, the packs written up in `Design/combat/animation-packs/`; the steps in
 `Design/combat/animation-guide.md`.
 
+## Motion From Outside the Packs
+
+- **Ask how it was made first.** Output of a model with learned weights is generative, even as a plain BVH.
+- **Licence of the data behind it,** not only of the files; a preview character may have its own.
+- **Measure before taking:** planted-foot speed and drift, one-frame pops, joint limits, loop seams, and that the
+  kinds of clip needed are there at all. A large free library can hold none of them.
+- **Route to a humanoid clip:** an Editor script builds the skeleton from the source's rest pose, turns it to a T-pose,
+  builds the avatar, and writes muscle and root curves frame by frame (`HumanPoseHandler`). It then goes through the clip
+  plan like any pack clip.
+- **Check handedness:** a BVH can come into a right-handed tool mirrored.
+
 ## Questions to Ask Before Implementing
 
 - Is this character animation (Animancer) or UI animation (PrimeTween)?
